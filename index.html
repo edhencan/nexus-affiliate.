@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Painel NEXUS AFFILIATE para organizar produtos e campanhas de afiliados.">
+  <title>NEXUS AFFILIATE</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">NEXUS <span>AFFILIATE</span></div><small>PAINEL DE OPERAÇÃO · MVP 1.0</small></div>
+  <button id="installBtn" class="btn ghost" hidden>Instalar app</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><p class="eyebrow">CENTRAL DE AFILIADOS</p><h1>Seu negócio digital,<br>em um só painel.</h1>
+    <p class="muted">Cadastre ofertas, gere textos de divulgação e organize sua fila de conteúdo.</p></div>
+    <div class="hero-mark">N</div>
+  </section>
+
+  <section class="stats">
+    <article class="stat"><span>Produtos</span><strong id="statProducts">0</strong></article>
+    <article class="stat"><span>Campanhas</span><strong id="statCampaigns">0</strong></article>
+    <article class="stat"><span>Na fila</span><strong id="statQueue">0</strong></article>
+    <article class="stat"><span>Comissões registradas</span><strong id="statCommission">R$ 0,00</strong></article>
+  </section>
+
+  <nav class="tabs" aria-label="Seções">
+    <button class="tab active" data-tab="products">Produtos</button>
+    <button class="tab" data-tab="campaigns">Anúncios</button>
+    <button class="tab" data-tab="queue">Publicações</button>
+    <button class="tab" data-tab="settings">Dados</button>
+  </nav>
+
+  <section id="products" class="panel active">
+    <div class="section-head"><div><p class="eyebrow">CATÁLOGO</p><h2>Meus produtos</h2></div><button id="newProductBtn" class="btn primary">+ Produto</button></div>
+    <form id="productForm" class="form-card" hidden>
+      <h3>Novo produto</h3>
+      <div class="field"><label for="pName">Nome do produto *</label><input id="pName" required maxlength="120" placeholder="Ex.: Organizador de cozinha"></div>
+      <div class="grid2">
+        <div class="field"><label for="pSource">Programa / loja</label><select id="pSource"><option>Shopee</option><option>Mercado Livre</option><option>Amazon</option><option>Hotmart</option><option>Outro</option></select></div>
+        <div class="field"><label for="pCategory">Categoria</label><input id="pCategory" placeholder="Casa, beleza, automotivo..."></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="pPrice">Preço (R$)</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="29.90"></div>
+        <div class="field"><label for="pCommission">Comissão estimada (%)</label><input id="pCommission" type="number" min="0" max="100" step="0.01" placeholder="5"></div>
+      </div>
+      <div class="field"><label for="pLink">Seu link de afiliado *</label><input id="pLink" type="url" required placeholder="https://..."></div>
+      <div class="field"><label for="pNotes">Observações / benefícios verificados</label><textarea id="pNotes" rows="2" placeholder="Descreva somente características confirmadas."></textarea></div>
+      <div class="actions"><button type="button" id="cancelProduct" class="btn ghost">Cancelar</button><button class="btn primary" type="submit">Salvar produto</button></div>
+    </form>
+    <div id="productList" class="list"></div>
+    <p id="emptyProducts" class="empty">Nenhum produto cadastrado. Adicione seu primeiro link de afiliado.</p>
+  </section>
+
+  <section id="campaigns" class="panel">
+    <div class="section-head"><div><p class="eyebrow">CONTEÚDO</p><h2>Gerador de anúncios</h2></div></div>
+    <div class="form-card">
+      <div class="field"><label for="campaignProduct">Escolha um produto</label><select id="campaignProduct"></select></div>
+      <div class="field"><label for="campaignChannel">Canal de divulgação</label><select id="campaignChannel"><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>WhatsApp</option><option>Shopee Vídeos</option><option>YouTube Shorts</option></select></div>
+      <div class="field"><label for="campaignAngle">Abordagem</label><select id="campaignAngle"><option value="pratico">Praticidade / benefício</option><option value="economia">Economia / custo-benefício</option><option value="lista">Achadinho / descoberta</option></select></div>
+      <button id="generateBtn" class="btn primary full">Gerar anúncio</button>
+    </div>
+    <div id="campaignOutput" class="form-card output" hidden>
+      <div class="section-head"><h3>Conteúdo gerado</h3><span class="pill">Rascunho</span></div>
+      <div class="field"><label for="outCaption">Legenda</label><textarea id="outCaption" rows="7"></textarea></div>
+      <div class="field"><label for="outScript">Roteiro de vídeo (20 segundos)</label><textarea id="outScript" rows="5"></textarea></div>
+      <div class="field"><label for="outLink">Link de afiliado</label><input id="outLink" readonly></div>
+      <div class="actions wrap-actions"><button id="copyCaption" class="btn ghost">Copiar legenda</button><button id="copyScript" class="btn ghost">Copiar roteiro</button><button id="addQueue" class="btn primary">Adicionar à fila</button></div>
+      <p class="hint">Revise preço, disponibilidade, alegações e regras do programa antes de publicar. Informe que o link é de afiliado.</p>
+    </div>
+    <div id="campaignList" class="list"></div>
+  </section>
+
+  <section id="queue" class="panel">
+    <div class="section-head"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h2>Fila de publicações</h2></div><button id="exportQueue" class="btn ghost">Exportar CSV</button></div>
+    <p class="hint">Esta versão organiza e exporta a fila. Ela não publica sozinha nem acessa contas sociais. Use os agendadores oficiais de cada plataforma.</p>
+    <div id="queueList" class="list"></div>
+    <p id="emptyQueue" class="empty">Sua fila está vazia.</p>
+  </section>
+
+  <section id="settings" class="panel">
+    <div class="section-head"><div><p class="eyebrow">CONTROLE</p><h2>Dados e segurança</h2></div></div>
+    <div class="form-card">
+      <h3>Backup dos seus dados</h3><p class="muted">Os dados deste MVP ficam armazenados neste navegador. Exporte um backup regularmente e não limpe os dados do navegador sem salvar.</p>
+      <div class="actions"><button id="backupBtn" class="btn primary">Baixar backup JSON</button><label class="btn ghost file-btn">Importar backup<input id="restoreInput" type="file" accept="application/json"></label></div>
+    </div>
+    <div class="form-card">
+      <h3>Conexões futuras</h3>
+      <p class="muted">As integrações com APIs oficiais (Meta, TikTok, YouTube e programas de afiliados) ainda não estão conectadas. Não cole senhas, tokens ou chaves secretas neste painel.</p>
+      <ul class="plain-list"><li>Instagram/Facebook: conta profissional e permissões Meta.</li><li>TikTok: app aprovado e escopos de publicação.</li><li>YouTube: projeto Google Cloud e OAuth.</li><li>Shopee/Mercado Livre: links gerados no portal oficial e regras de cada programa.</li><li>WhatsApp: divulgação consentida e recursos oficiais compatíveis.</li></ul>
+    </div>
+    <div class="form-card danger">
+      <h3>Apagar dados locais</h3><p class="muted">Remove produtos, campanhas e fila deste navegador. Faça backup antes.</p><button id="clearData" class="btn danger-btn">Apagar tudo</button>
+    </div>
+  </section>
+  <footer> NEXUS AFFILIATE · MVP local 1.0 · Feito para Android </footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
